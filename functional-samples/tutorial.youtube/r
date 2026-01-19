@@ -1,0 +1,20 @@
+[
+  {
+    "index": 714,
+    "reading": "さいど ようきゅう",
+    "translation": "要求再次",
+    "words": [
+      {"word": "再度", "reading": "さいど", "meaning": "再次，再度（副词，用于强调重复）"},
+      {"word": "要求", "reading": "ようきゅう", "meaning": "要求（正式请求或要求某事）"}
+    ]
+  },
+  {
+    "index": 715,
+    "reading": "けいしちょう そうさ",
+    "translation": 警视厅搜查",
+    "words": [
+      {"word": "警視庁", "reading": "けいしちょう", "meaning": "警视厅（名词，指东京的警察总部）"},
+      {"word": "捜査", "reading": "そうさ", "meaning": "搜查（名词，指调查或搜查）"},
+    ]
+  }
+]

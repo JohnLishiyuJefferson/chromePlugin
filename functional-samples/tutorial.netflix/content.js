@@ -47,7 +47,7 @@ function injectSubtitleStyle() {
       pointer-events: none !important;
     }
   `;
-  document.head.appendChild(style);
+  // document.head.appendChild(style);
 }
 
 // 注入字幕样式
@@ -68,12 +68,12 @@ const observer = new MutationObserver((mutations) => {
         // —— 去重判断：如果和上次处理的文本一致，就跳过
         if (originalText === lastText) {
           // console.log('与上次文本相同，跳过处理：', originalText);
-          node.innerText = lastProcessedText;
+          // node.innerText = lastProcessedText;
           return;
         }
-        node.style.visibility = 'hidden'; // 很神奇，要是先设置为hidden再读取text就会读取不到。
+        // node.style.visibility = 'hidden'; // 很神奇，要是先设置为hidden再读取text就会读取不到。
         lastText = originalText;
-        fetch('http://127.0.0.1:8000/parseJa2', {
+        fetch('http://127.0.0.1:8000/parseJa', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -91,16 +91,16 @@ const observer = new MutationObserver((mutations) => {
             // ======= 2.2 拿到本地服务器返回的 processedText 后，把它当作新的字幕显示 =======
             // node.innerText = processedText;
             console.log('processedText:', processedText);
-            node.innerText = processedText;
-            lastProcessedText = processedText;
+            // node.innerText = processedText;
+            // lastProcessedText = processedText;
           })
           .catch((err) => {
             console.error('本地服务器处理字幕时出错:', err);
             // 如果出错，你可以保留原文或加个错误提示，例如：
-            node.innerText = `[错误] ${originalText}`;
+            // node.innerText = `[错误] ${originalText}`;
           })
           .finally(() => {
-            node.style.visibility = 'visible';
+            // node.style.visibility = 'visible';
           });
         // const modifiedText = '🐶喜欢🐷:' + originalText;
         // node.innerText = modifiedText;

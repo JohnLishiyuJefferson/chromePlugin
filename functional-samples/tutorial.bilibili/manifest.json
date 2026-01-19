@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili Subtitle Sync",
+  "version": "1.0",
+  "description": "Send Bilibili video URL to backend and retrieve subtitle timestamps.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://www.bilibili.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.bilibili.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
