@@ -34,14 +34,23 @@
           <span id="currentAudioName">-</span>
         </div>
         <div class="player-controls">
+          <button id="skipBackBtn" class="control-btn skip-btn" title="后退5秒">
+            -5s
+          </button>
           <button id="playPauseBtn" class="control-btn">▶️</button>
-          <button id="stopBtn" class="control-btn">⏹️</button>
-          <div class="progress-container">
-            <input type="range" id="progressBar" min="0" max="100" value="0" />
-            <div class="time-display">
-              <span id="currentTime">0:00</span> /
-              <span id="duration">0:00</span>
-            </div>
+          <button
+            id="skipForwardBtn"
+            class="control-btn skip-btn"
+            title="前进5秒"
+          >
+            +5s
+          </button>
+        </div>
+        <div class="progress-container">
+          <input type="range" id="progressBar" min="0" max="100" value="0" />
+          <div class="time-display">
+            <span id="currentTime">0:00</span> /
+            <span id="duration">0:00</span>
           </div>
         </div>
         <div class="speed-control">
@@ -49,7 +58,9 @@
           <select id="speedSelect">
             <option value="0.5">0.5x</option>
             <option value="0.75">0.75x</option>
-            <option value="1" selected>1x</option>
+            <option value="0.8" selected>0.8x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1">1x</option>
             <option value="1.25">1.25x</option>
             <option value="1.5">1.5x</option>
             <option value="2">2x</option>

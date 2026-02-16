@@ -3,6 +3,11 @@ console.log('[Gemini Audio Capture] Background service worker 已启动');
 
 let isRecording = false;
 
+// 点击扩展图标时打开 Side Panel
+chrome.action.onClicked.addListener((tab) => {
+  chrome.sidePanel.open({ windowId: tab.windowId });
+});
+
 // 监听来自 popup 和 content script 的消息
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   console.log('[Background] 收到消息:', message.type);
@@ -48,6 +53,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       deleteAudio(message.audioId)
         .then(() => sendResponse({ success: true }))
         .catch((err) => sendResponse({ success: false, error: err.message }));
+      return true;
+
+    case 'AUDIO_CONTROL':
+      // 转发音频控制消息到侧面板
+      forwardToSidePanel(message.action);
+      sendResponse({ success: true });
       return true;
   }
 });
@@ -200,4 +211,19 @@ async function deleteAudio(audioId) {
   const audios = result.capturedAudios || [];
   const filtered = audios.filter((a) => a.id !== audioId);
   await chrome.storage.local.set({ capturedAudios: filtered });
+}
+
+// 转发音频控制消息到侧面板
+async function forwardToSidePanel(action) {
+  try {
+    // 使用 storage 作为通信桥梁
+    await chrome.storage.local.set({
+      audioControlAction: {
+        action: action,
+        timestamp: Date.now()
+      }
+    });
+  } catch (err) {
+    console.error('[Background] 转发控制消息失败:', err);
+  }
 }

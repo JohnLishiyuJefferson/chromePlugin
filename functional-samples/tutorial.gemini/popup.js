@@ -3,7 +3,8 @@ document.addEventListener('DOMContentLoaded', init);
 
 const audioPlayer = document.getElementById('audioPlayer');
 const playPauseBtn = document.getElementById('playPauseBtn');
-const stopBtn = document.getElementById('stopBtn');
+const skipBackBtn = document.getElementById('skipBackBtn');
+const skipForwardBtn = document.getElementById('skipForwardBtn');
 const progressBar = document.getElementById('progressBar');
 const currentTimeEl = document.getElementById('currentTime');
 const durationEl = document.getElementById('duration');
@@ -35,8 +36,28 @@ function setupEventListeners() {
   // 播放/暂停
   playPauseBtn.addEventListener('click', togglePlayPause);
 
-  // 停止
-  stopBtn.addEventListener('click', stopPlayback);
+  // 后退5秒
+  skipBackBtn.addEventListener('click', () => {
+    audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 2);
+    // 如果当前是暂停状态，则继续播放
+    if (audioPlayer.paused) {
+      audioPlayer.play();
+    }
+  });
+
+  // 前进5秒
+  skipForwardBtn.addEventListener('click', () => {
+    if (audioPlayer.duration) {
+      audioPlayer.currentTime = Math.min(
+        audioPlayer.duration,
+        audioPlayer.currentTime + 2
+      );
+    }
+    // 如果当前是暂停状态，则继续播放
+    if (audioPlayer.paused) {
+      audioPlayer.play();
+    }
+  });
 
   // 进度条
   progressBar.addEventListener('input', seekAudio);
