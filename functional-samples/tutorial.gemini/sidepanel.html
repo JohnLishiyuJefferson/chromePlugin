@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gemini Audio</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎧 Gemini 音频</h1>
+        <div class="header-actions">
+          <button id="refreshBtn" class="icon-btn" title="刷新">🔄</button>
+          <button id="clearBtn" class="icon-btn" title="清空">🗑️</button>
+        </div>
+      </header>
+
+      <div id="status" class="status"></div>
+
+      <!-- 当前播放 -->
+      <div id="playerSection" class="player-section hidden">
+        <div class="section-title">正在播放</div>
+        <div class="now-playing">
+          <span id="currentAudioName">-</span>
+        </div>
+        <div class="player-controls">
+          <button id="skipBackBtn" class="control-btn skip-btn" title="后退5秒">
+            -5s
+          </button>
+          <button id="playPauseBtn" class="control-btn">▶️</button>
+          <button
+            id="skipForwardBtn"
+            class="control-btn skip-btn"
+            title="前进5秒"
+          >
+            +5s
+          </button>
+        </div>
+        <div class="progress-container">
+          <input type="range" id="progressBar" min="0" max="100" value="0" />
+          <div class="time-display">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+          </div>
+        </div>
+        <div class="speed-control">
+          <label>速度:</label>
+          <select id="speedSelect">
+            <option value="0.5">0.5x</option>
+            <option value="0.6">0.6x</option>
+            <option value="0.7">0.7x</option>
+            <option value="0.8" selected>0.8x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1">1x</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 音频列表 -->
+      <div class="audio-list-section">
+        <div class="section-title">
+          已保存音频 (<span id="audioCount">0</span>)
+        </div>
+        <div id="audioList" class="audio-list">
+          <div class="empty-state">
+            <p>暂无保存的音频</p>
+            <p class="hint">在 Gemini 页面点击回复旁的 🎧 按钮</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
