@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Subtitle Sync",
+  "version": "1.2",
+  "description": "Relay YouTube playback time to Web App tabs.",
+  "icons": {
+    "128": "icon_premium_v4.png"
+  },
+  "action": {
+    "default_icon": "icon_premium_v4.png",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["tabs"],
+  "host_permissions": ["https://www.youtube.com/*", "http://localhost:5173/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    },
+    {
+      "matches": ["http://localhost:5173/*"],
+      "js": ["app-bridge.js"]
+    }
+  ]
+}
